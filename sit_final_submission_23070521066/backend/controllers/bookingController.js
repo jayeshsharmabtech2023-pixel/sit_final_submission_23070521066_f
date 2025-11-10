@@ -1,0 +1,2 @@
+const Booking = require("../models/Booking");
+exports.createBooking = async (req, res) => { const { hotel, checkIn, checkOut, totalPrice } = req.body; const booking = await Booking.create({ user: req.user._id, hotel, checkIn, checkOut, totalPrice }); res.status(201).json(booking); };
